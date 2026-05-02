@@ -1,0 +1,20 @@
+# Dependencies
+__pycache__/
+*.pyc
+*.db
+*.db.gz
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+*_tmp_*
+/tmp/

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "daily-summary-2359",
+      "agentId": "main",
+      "name": "23:59-Daily Summary",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "59 23 * * *",
+        "tz": "America/Toronto"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Execute daily summary: (1) Get today's date via session_status. (2) Read memory/{date}.md (fallback: latest_session.md). (3) Generate 200-400 word summary, write to memory/_tmp_summary.txt. (4) Upload to NAS: MUST use PowerShell Invoke-RestMethod, do NOT use curl. Login: $token=(Invoke-RestMethod -Uri http://YOUR_NAS:8091/api/login -Method Post -Body '{\"username\":\"YOUR_USER\",\"password\":\"YOUR_PASS\"}' -ContentType application/json). Upload: Invoke-RestMethod -Uri 'http://YOUR_NAS:8091/api/resources/YOUR_REMOTE_DIR/daily-summaries/{date}.txt?override=true' -Method Post -Headers @{X-Auth=$token} -ContentType application/octet-stream -InFile memory/_tmp_summary.txt. If upload fails, save to memory/{date}-summary.md. Requirements: no HEARTBEAT_OK, no message tool, output 3 sentences max.",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu"
+      }
+    }
+  ]
+}
